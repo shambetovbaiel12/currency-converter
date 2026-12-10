@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7ff">
+<title>Currency Converter</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💱</text></svg>">
+
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <button id="historyBtn" type="button">History</button>
+    <button id="themeBtn" type="button">Dark mode</button>
+  </header>
+  <div class="wrap">
+    <section class="card">
+      <h1>Currency Converter</h1>
+      <p class="sub">Enter amount and select currencies</p>
+      <div class="field">
+        <label for="from">From:</label>
+        <div class="selectrow"><select id="from"></select><button class="star" id="starFrom" type="button" aria-label="Add source currency to favorites">☆</button></div>
+      </div>
+      <div class="swapline"><button class="swap" id="swap" type="button" aria-label="Swap currencies">⇅</button></div>
+      <div class="field">
+        <label for="to">To:</label>
+        <div class="selectrow"><select id="to"></select><button class="star" id="starTo" type="button" aria-label="Add target currency to favorites">☆</button></div>
+      </div>
+      <div class="field amount">
+        <label for="amount">Amount:</label>
+        <input id="amount" type="number" min="0" step="any" placeholder="Enter amount">
+      </div>
+      <button class="primary" id="convert" type="button">Convert</button>
+      <p class="status" id="status" role="status">Ready to convert.</p>
+    </section>
+    <section class="result" aria-live="polite">
+      <p>Converted: <strong id="converted"></strong></p>
+      <p>Rate: <span id="rate"></span></p>
+      <p class="small" id="updated"></p>
+    </section>
+    <section class="extra">
+      <div class="extrahead"><h2>Favorite currencies</h2><span class="hint">Click a currency to select it</span></div>
+      <div class="favs" id="favorites"><span class="empty">Your favorite currencies will appear here.</span></div>
+    </section>
+  </div>
+</main>
+<div class="overlay" id="historyModal" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="dialoghead"><div><h2 id="historyTitle">Conversion history</h2><p>Your recent conversions on this device</p></div><button class="close" id="closeHistory" aria-label="Close" type="button">×</button></div>
+    <div id="historyList"></div><button class="clear" id="clearHistory" type="button">Clear history</button>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
