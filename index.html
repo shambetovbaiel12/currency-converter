@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💱</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="top-actions">
+      <button class="btn-small" id="historyBtn" type="button">History</button>
+      <button class="btn-small" id="themeBtn" type="button">Dark mode</button>
+    </div>
+
+    <div class="converter">
+      <section class="card">
+        <h1 class="title">Currency Converter</h1>
+        <p class="subtitle">Enter amount and select currencies</p>
+
+        <label class="label" id="lblFrom" for="from">From:</label>
+        <select class="field" id="from">
+          <option value="CNY">CNY - Chinese Yuan</option>
+          <option value="USD">USD - US Dollar</option>
+        </select>
+
+        <label class="label" id="lblTo" for="to">To:</label>
+        <select class="field" id="to">
+          <option value="USD">USD - US Dollar</option>
+          <option value="CNY">CNY - Chinese Yuan</option>
+        </select>
+
+        <label class="label" id="lblAmount" for="amount">Amount:</label>
+        <input class="field amount" id="amount" type="number" min="0" step="any" placeholder="Enter amount" />
+      </section>
+
+      <button class="btn-convert" id="convertBtn" type="button">Convert</button>
+
+      <p class="out" id="converted">Converted:</p>
+      <p class="out" id="rate">Rate:</p>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="History">
+      <div class="modal-head">
+        <h2>History</h2>
+        <button class="btn-small" id="closeHistory" type="button">Close</button>
+      </div>
+      <ul id="historyList"></ul>
+      <button class="btn-small" id="clearHistory" type="button">Clear history</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
